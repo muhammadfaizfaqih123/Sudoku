@@ -1,6 +1,7 @@
-package com.example.game.ui
+package com.example.game.com.example.game.ui
 
 import android.content.Context
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,7 +11,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.example.game.SudokuRepository
-import com.example.game.ui.screens.*
+import com.example.game.com.example.game.ui.screens.GameScreen
+import com.example.game.com.example.game.ui.screens.GuideScreen
+import com.example.game.com.example.game.ui.screens.MenuScreen
+import com.example.game.com.example.game.ui.screens.RankingScreen
+import com.example.game.com.example.game.ui.screens.ResultScreen
 import com.example.game.ui.theme.SudokuColors
 import com.example.game.util.SoundHelper
 
@@ -35,6 +40,12 @@ fun SudokuApp() {
     var lastTimeUsed by remember { mutableIntStateOf(0) }
     var lastMistakes by remember { mutableIntStateOf(0) }
     var isWin by remember { mutableStateOf(true) }
+
+    // Tombol/gesture kembali HP mengembalikan ke MENU, kecuali saat sudah di MENU (keluar aplikasi)
+    BackHandler(enabled = currentScreen != Screen.MENU) {
+        soundHelper.playClick(soundEnabled)
+        currentScreen = Screen.MENU
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -124,7 +135,8 @@ fun SudokuApp() {
                     },
                     onNextPuzzle = {
                         soundHelper.playClick(soundEnabled)
-                        val nextIdx = SudokuRepository.puzzles.indexOfFirst { it.id == activePuzzle.id } + 1
+                        val nextIdx =
+                            SudokuRepository.puzzles.indexOfFirst { it.id == activePuzzle.id } + 1
                         if (nextIdx < SudokuRepository.puzzles.size) {
                             activePuzzle = SudokuRepository.puzzles[nextIdx]
                             currentScreen = Screen.GAME

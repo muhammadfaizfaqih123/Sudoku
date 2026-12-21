@@ -1,4 +1,4 @@
-package com.example.game.ui.screens
+package com.example.game.com.example.game.ui.screens
 
 import android.content.SharedPreferences
 import androidx.compose.foundation.BorderStroke

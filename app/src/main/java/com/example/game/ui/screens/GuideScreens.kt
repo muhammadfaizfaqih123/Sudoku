@@ -1,4 +1,4 @@
-package com.example.game.ui.screens
+package com.example.game.com.example.game.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

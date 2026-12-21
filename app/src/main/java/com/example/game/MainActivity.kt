@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import com.example.game.ui.SudokuApp
+import com.example.game.com.example.game.ui.SudokuApp
 import com.example.game.ui.theme.SudokuColors
 
 class MainActivity : ComponentActivity() {
